@@ -1,0 +1,224 @@
+
+<style>
+  .step-btn { padding: 6px 14px; font-size: 13px; cursor: pointer; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); color: var(--color-text-primary); }
+  .step-btn:hover { background: var(--color-background-secondary); }
+  .step-btn:disabled { opacity: 0.4; cursor: default; }
+  .step-label { font-size: 13px; color: var(--color-text-secondary); min-height: 20px; text-align: center; margin: 6px 0; }
+</style>
+
+<div style="display:flex;gap:10px;justify-content:center;margin:12px 0 4px;flex-wrap:wrap;">
+  <button class="step-btn" id="btn-prev" onclick="changeStep(-1)" disabled>Previous</button>
+  <button class="step-btn" id="btn-next" onclick="changeStep(1)">Next</button>
+  <button class="step-btn" onclick="resetSteps()">Reset</button>
+</div>
+<div class="step-label" id="step-label">Step 0 of 9 — Initial network (min BW = 50)</div>
+
+<svg width="100%" viewBox="0 0 680 430" id="graph-svg">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- Node positions matching assignment image layout:
+     0=right(580,270), 1=bottom-center(370,360), 2=center-right(460,200),
+     3=center-left(270,270), 4=top-center(360,80), 5=left(100,220) -->
+
+<!-- Edges -->
+<!-- 0->2 (50) -->
+<line id="e02" x1="554" y1="258" x2="486" y2="212" stroke="#B4B2A9" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text id="l02" class="ts" x="528" y="228" text-anchor="middle" fill="#888780">50</text>
+
+<!-- 0->1 (100) -->
+<line id="e01" x1="558" y1="278" x2="396" y2="350" stroke="#B4B2A9" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text id="l01" class="ts" x="490" y="328" text-anchor="middle" fill="#888780">100</text>
+
+<!-- 1->2 (30) -->
+<line id="e12" x1="370" y1="334" x2="452" y2="224" stroke="#B4B2A9" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text id="l12" class="ts" x="402" y="274" text-anchor="middle" fill="#888780">30</text>
+
+<!-- 1->3 (80) -->
+<line id="e13" x1="344" y1="352" x2="294" y2="296" stroke="#B4B2A9" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text id="l13" class="ts" x="308" y="334" text-anchor="middle" fill="#888780">80</text>
+
+<!-- 2->3 (60) -->
+<line id="e23" x1="436" y1="208" x2="296" y2="262" stroke="#B4B2A9" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text id="l23" class="ts" x="368" y="228" text-anchor="middle" fill="#888780">60</text>
+
+<!-- 2->4 (40) -->
+<line id="e24" x1="446" y1="174" x2="382" y2="104" stroke="#B4B2A9" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text id="l24" class="ts" x="422" y="130" text-anchor="middle" fill="#888780">40</text>
+
+<!-- 3->4 (90) -->
+<line id="e34" x1="284" y1="244" x2="344" y2="106" stroke="#B4B2A9" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text id="l34" class="ts" x="298" y="168" text-anchor="middle" fill="#888780">90</text>
+
+<!-- 3->5 (70) -->
+<line id="e35" x1="244" y1="262" x2="128" y2="222" stroke="#B4B2A9" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text id="l35" class="ts" x="184" y="236" text-anchor="middle" fill="#888780">70</text>
+
+<!-- 4->5 (120) -->
+<line id="e45" x1="334" y1="84" x2="128" y2="208" stroke="#B4B2A9" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text id="l45" class="ts" x="220" y="136" text-anchor="middle" fill="#888780">120</text>
+
+<!-- Nodes -->
+<g id="n0">
+  <circle cx="580" cy="270" r="26" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+  <text class="th" x="580" y="270" text-anchor="middle" dominant-baseline="central" fill="#3C3489">0</text>
+  <text class="ts" x="580" y="306" text-anchor="middle" fill="#888780">start</text>
+</g>
+<g id="n1">
+  <circle cx="370" cy="368" r="26" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+  <text class="th" x="370" y="368" text-anchor="middle" dominant-baseline="central" fill="#444441">1</text>
+</g>
+<g id="n2">
+  <circle cx="462" cy="200" r="26" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+  <text class="th" x="462" y="200" text-anchor="middle" dominant-baseline="central" fill="#444441">2</text>
+</g>
+<g id="n3">
+  <circle cx="270" cy="270" r="26" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+  <text class="th" x="270" y="270" text-anchor="middle" dominant-baseline="central" fill="#444441">3</text>
+</g>
+<g id="n4">
+  <circle cx="360" cy="80" r="26" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+  <text class="th" x="360" y="80" text-anchor="middle" dominant-baseline="central" fill="#444441">4</text>
+</g>
+<g id="n5">
+  <circle cx="100" cy="220" r="26" fill="#FAECE7" stroke="#993C1D" stroke-width="1.5"/>
+  <text class="th" x="100" y="220" text-anchor="middle" dominant-baseline="central" fill="#712B13">5</text>
+  <text class="ts" x="100" y="256" text-anchor="middle" fill="#888780">end</text>
+</g>
+
+<!-- DFS visit order badges -->
+<g id="badge1" style="display:none"><circle cx="396" cy="342" r="9" fill="#1D9E75"/><text class="ts" x="396" y="342" text-anchor="middle" dominant-baseline="central" fill="#E1F5EE">1</text></g>
+<g id="badge2" style="display:none"><circle cx="296" cy="244" r="9" fill="#1D9E75"/><text class="ts" x="296" y="244" text-anchor="middle" dominant-baseline="central" fill="#E1F5EE">2</text></g>
+<g id="badge3" style="display:none"><circle cx="386" cy="56" r="9" fill="#1D9E75"/><text class="ts" x="386" y="56" text-anchor="middle" dominant-baseline="central" fill="#E1F5EE">3</text></g>
+<g id="badge4" style="display:none"><circle cx="126" cy="196" r="9" fill="#1D9E75"/><text class="ts" x="126" y="196" text-anchor="middle" dominant-baseline="central" fill="#E1F5EE">4</text></g>
+</svg>
+
+<!-- Legend -->
+<div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--color-text-secondary);margin:4px 0 10px;">
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:50%;background:#EEEDFE;border:1.5px solid #534AB7;display:inline-block"></span>Source (0)</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:50%;background:#FAECE7;border:1.5px solid #993C1D;display:inline-block"></span>Destination (5)</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:50%;background:#E1F5EE;border:1.5px solid #0F6E56;display:inline-block"></span>Visited (DFS)</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:50%;background:#FAC775;border:1.5px solid #854F0B;display:inline-block"></span>Final path</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:50%;background:#F09595;border:1.5px solid #A32D2D;display:inline-block"></span>Dead end</span>
+</div>
+
+<script>
+const steps = [
+  {
+    label: "Step 0 of 9 — Initial network. DFS will find a path from 0 to 5 (min BW = 50).",
+    nodes: { 0:'start', 1:'idle', 2:'idle', 3:'idle', 4:'idle', 5:'end' },
+    edges: {}, badges: []
+  },
+  {
+    label: "Step 1 of 9 — DFS visits node 0 (source). Checking outgoing edges: 0→2 (50) and 0→1 (100).",
+    nodes: { 0:'visited', 1:'idle', 2:'idle', 3:'idle', 4:'idle', 5:'end' },
+    edges: {}, badges: []
+  },
+  {
+    label: "Step 2 of 9 — Edge 0→2 has BW=50 ≥ 50 but DFS first tries 0→1 (BW=100 ≥ 50). Moves to node 1.",
+    nodes: { 0:'visited', 1:'visited', 2:'idle', 3:'idle', 4:'idle', 5:'end' },
+    edges: { e01:'active' }, badges: [1]
+  },
+  {
+    label: "Step 3 of 9 — At node 1: edge 1→2 has BW=30 < 50 (blocked!). Edge 1→3 has BW=80 ≥ 50. DFS moves to node 3.",
+    nodes: { 0:'visited', 1:'visited', 2:'idle', 3:'visited', 4:'idle', 5:'end' },
+    edges: { e01:'active', e12:'dead', e13:'active' }, badges: [1, 2]
+  },
+  {
+    label: "Step 4 of 9 — At node 3: edge 3→4 has BW=90 ≥ 50. DFS moves to node 4.",
+    nodes: { 0:'visited', 1:'visited', 2:'idle', 3:'visited', 4:'visited', 5:'end' },
+    edges: { e01:'active', e12:'dead', e13:'active', e34:'active' }, badges: [1, 2, 3]
+  },
+  {
+    label: "Step 5 of 9 — At node 4: edge 4→5 has BW=120 ≥ 50. DFS moves to node 5 — destination reached!",
+    nodes: { 0:'visited', 1:'visited', 2:'idle', 3:'visited', 4:'visited', 5:'found' },
+    edges: { e01:'active', e12:'dead', e13:'active', e34:'active', e45:'active' }, badges: [1, 2, 3, 4]
+  },
+  {
+    label: "Step 6 of 9 — Path found! Highlighting final route: 0 → 1 → 3 → 4 → 5.",
+    nodes: { 0:'path', 1:'path', 2:'idle', 3:'path', 4:'path', 5:'path' },
+    edges: { e01:'path', e12:'dead', e13:'path', e34:'path', e45:'path' }, badges: [1, 2, 3, 4]
+  },
+  {
+    label: "Step 7 of 9 — Edge 3→5 (BW=70) was available from node 3 but DFS found the path via 4 first.",
+    nodes: { 0:'path', 1:'path', 2:'idle', 3:'path', 4:'path', 5:'path' },
+    edges: { e01:'path', e12:'dead', e13:'path', e34:'path', e45:'path', e35:'skip' }, badges: [1, 2, 3, 4]
+  },
+  {
+    label: "Step 8 of 9 — Node 2 was never visited — DFS never needed to explore that branch.",
+    nodes: { 0:'path', 1:'path', 2:'unvisited', 3:'path', 4:'path', 5:'path' },
+    edges: { e01:'path', e12:'dead', e13:'path', e34:'path', e45:'path', e35:'skip', e02:'skip', e24:'skip', e23:'skip' }, badges: [1, 2, 3, 4]
+  },
+  {
+    label: "Step 9 of 9 — Final path: 0 → 1 → 3 → 4 → 5. Every edge meets min BW = 50. Node 2 unreached.",
+    nodes: { 0:'path', 1:'path', 2:'unvisited', 3:'path', 4:'path', 5:'path' },
+    edges: { e01:'path', e13:'path', e34:'path', e45:'path', e12:'dead', e02:'skip', e24:'skip', e23:'skip', e35:'skip' },
+    badges: [1, 2, 3, 4], final: true
+  }
+];
+
+const nodeStyles = {
+  idle:      { fill:'#F1EFE8', stroke:'#888780', sw:1,   text:'#444441' },
+  start:     { fill:'#EEEDFE', stroke:'#534AB7', sw:1.5, text:'#3C3489' },
+  end:       { fill:'#FAECE7', stroke:'#993C1D', sw:1.5, text:'#712B13' },
+  visited:   { fill:'#E1F5EE', stroke:'#0F6E56', sw:2,   text:'#085041' },
+  found:     { fill:'#EAF3DE', stroke:'#3B6D11', sw:2.5, text:'#27500A' },
+  path:      { fill:'#FAC775', stroke:'#854F0B', sw:2.5, text:'#412402' },
+  unvisited: { fill:'#F1EFE8', stroke:'#B4B2A9', sw:1,   text:'#888780' }
+};
+
+const edgeStyles = {
+  idle:   { stroke:'#B4B2A9', sw:1.5, dash:'none' },
+  active: { stroke:'#1D9E75', sw:2.5, dash:'none' },
+  path:   { stroke:'#BA7517', sw:3,   dash:'none' },
+  dead:   { stroke:'#E24B4A', sw:1.5, dash:'4 3' },
+  skip:   { stroke:'#D3D1C7', sw:1,   dash:'none' }
+};
+
+let currentStep = 0;
+
+function applyStep(s) {
+  const step = steps[s];
+  document.getElementById('step-label').textContent = step.label;
+
+  for (const [nid, state] of Object.entries(step.nodes)) {
+    const g = document.getElementById('n' + nid);
+    const circ = g.querySelector('circle');
+    const st = nodeStyles[state] || nodeStyles.idle;
+    circ.setAttribute('fill', st.fill);
+    circ.setAttribute('stroke', st.stroke);
+    circ.setAttribute('stroke-width', st.sw);
+    g.querySelector('text').setAttribute('fill', st.text);
+  }
+
+  const allEdges = ['e01','e02','e12','e13','e23','e24','e34','e35','e45'];
+  for (const eid of allEdges) {
+    const el = document.getElementById(eid);
+    if (!el) continue;
+    const state = step.edges[eid] || 'idle';
+    const st = edgeStyles[state];
+    el.setAttribute('stroke', st.stroke);
+    el.setAttribute('stroke-width', st.sw);
+    el.setAttribute('stroke-dasharray', st.dash);
+  }
+
+  for (let b = 1; b <= 4; b++) {
+    document.getElementById('badge'+b).style.display = step.badges.includes(b) ? '' : 'none';
+  }
+
+  document.getElementById('btn-prev').disabled = s === 0;
+  document.getElementById('btn-next').disabled = s === steps.length - 1;
+}
+
+function changeStep(dir) {
+  currentStep = Math.max(0, Math.min(steps.length - 1, currentStep + dir));
+  applyStep(currentStep);
+}
+
+function resetSteps() { currentStep = 0; applyStep(0); }
+
+applyStep(0);
+</script>
